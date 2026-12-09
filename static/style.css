@@ -1,0 +1,177 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f4fb;
+    color: #24243a;
+}
+
+nav {
+    background: #171735;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+.nav-text {
+    color: #d1d1e8;
+    font-size: 14px;
+}
+
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 45px auto;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+    color: #25234c;
+}
+
+.hero p {
+    color: #77778c;
+}
+
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+}
+
+.card h2 {
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #888;
+    margin-bottom: 20px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 16px;
+    border: 1px solid #d9d9e8;
+    border-radius: 9px;
+    font-size: 15px;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: 2px solid #8b5cf6;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 8px;
+    background: #6d4ce8;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5234c4;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 9px;
+}
+
+.result h2 {
+    margin-bottom: 8px;
+}
+
+.spam {
+    background: #fff0f0;
+    color: #c62828;
+}
+
+.ham {
+    background: #eaf8ef;
+    color: #18783c;
+}
+
+.confidence {
+    margin-top: 15px;
+    text-align: center;
+    color: #555;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.feature {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.feature h3 {
+    margin-bottom: 12px;
+    color: #6245cc;
+}
+
+.feature p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.6;
+}
+
+footer {
+    background: #171735;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 50px;
+}
+
+@media (max-width: 650px) {
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}

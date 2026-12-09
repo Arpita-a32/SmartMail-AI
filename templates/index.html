@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartMail AI | Spam Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SmartMail <span>AI</span></div>
+        <div class="nav-text">Machine Learning Spam Detector</div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>Intelligent Email Protection</h1>
+            <p>Analyze a message using Machine Learning and identify potential spam.</p>
+        </section>
+
+        <section class="card">
+            <h2>Check Your Message</h2>
+            <p class="subtitle">Enter an email or SMS message below.</p>
+
+            <form method="POST">
+                <textarea
+                    name="message"
+                    placeholder="Paste your message here..."
+                    required>{{ message or '' }}</textarea>
+
+                <button type="submit">Analyze Message</button>
+            </form>
+
+            {% if prediction == "spam" %}
+            <div class="result spam">
+                <h2>⚠ Spam Detected</h2>
+                <p>This message has been classified as spam.</p>
+            </div>
+
+            {% elif prediction == "ham" %}
+            <div class="result ham">
+                <h2>✓ Not Spam (Ham)</h2>
+                <p>This message has been classified as legitimate.</p>
+            </div>
+
+            {% elif prediction == "EMPTY" %}
+            <div class="result spam">
+                <h2>Please enter a message.</h2>
+            </div>
+            {% endif %}
+
+            {% if confidence is not none %}
+            <p class="confidence">Model confidence: {{ confidence }}%</p>
+            {% endif %}
+        </section>
+
+        <section class="features">
+            <div class="feature">
+                <h3>Machine Learning</h3>
+                <p>Text classification using TF-IDF and Logistic Regression / Naive Bayes.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Fast Analysis</h3>
+                <p>Get an instant prediction for your message.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Smart Protection</h3>
+                <p>Identify suspicious messages and potential spam.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        SmartMail AI | ML Mini Project with DevOps Integration
+    </footer>
+
+</body>
+</html>
