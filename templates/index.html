@@ -2,81 +2,671 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartMail AI | Spam Detection</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartMail AI | Intelligent Email Protection</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080d1a;
+    --card: #111a2e;
+    --blue: #3988ff;
+    --cyan: #46d9ed;
+    --text: #f3f6ff;
+    --muted: #9ba9c2;
+    --border: #263752;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* AUTH PAGES */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background:
+        radial-gradient(circle at top, #142b4b, transparent 45%),
+        var(--bg);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: var(--card);
+    border: 1px solid rgba(70,217,237,.3);
+    border-radius: 18px;
+    padding: 38px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.4);
+}
+
+.auth-icon {
+    font-size: 45px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.auth-card h1 {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.auth-card p {
+    text-align: center;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.auth-card label {
+    display: block;
+    margin: 15px 0 8px;
+    font-size: 14px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 9px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: white;
+    outline: none;
+}
+
+.auth-card input:focus {
+    border-color: var(--cyan);
+}
+
+.auth-button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    background: linear-gradient(90deg,var(--blue),var(--cyan));
+    color: #080d1a;
+    border: none;
+    border-radius: 9px;
+    font-weight: 800;
+}
+
+.auth-footer {
+    margin-top: 22px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.forgot-link {
+    text-align: right;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.flash {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.flash.success {
+    color: #65e5b5;
+    border: 1px solid #23c88c;
+    background: rgba(35,200,140,.09);
+}
+
+.flash.error {
+    color: #ff8b8b;
+    border: 1px solid #ff5555;
+    background: rgba(255,75,75,.09);
+}
+
+/* DASHBOARD */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 7%;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.logo span,
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-name {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.logout-btn {
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    border-radius: 8px;
+    padding: 10px 16px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    padding: 85px 9%;
+    gap: 35px;
+}
+
+.status-label {
+    display: inline-block;
+    padding: 9px 14px;
+    border: 1px solid #28485c;
+    border-radius: 30px;
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(35px,5vw,58px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.primary-btn,
+.analyze-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 23px;
+    background: linear-gradient(90deg,var(--blue),var(--cyan));
+    color: #080d1a;
+    border: none;
+    border-radius: 9px;
+    font-weight: 800;
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 250px;
+}
+
+.shield {
+    font-size: 105px;
+    filter: drop-shadow(0 0 25px var(--blue));
+}
+
+.section {
+    padding: 55px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.stats-grid,
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+    margin: 30px 7%;
+}
+
+.stat-card,
+.feature-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 14px;
+}
+
+.stat-icon,
+.feature-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.stat-card p,
+.feature-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+.analyzer-card {
+    max-width: 750px;
+    margin: auto;
+    padding: 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.analyzer-card label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.analyzer-card textarea {
+    width: 100%;
+    min-height: 170px;
+    padding: 16px;
+    background: var(--bg);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.analyzer-card textarea:focus {
+    outline: none;
+    border-color: var(--cyan);
+}
+
+.result-card {
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.result-card p {
+    margin-top: 10px;
+}
+
+.spam-result {
+    color: #ff8b8b;
+    border: 1px solid #ff5555;
+    background: rgba(255,75,75,.09);
+}
+
+.safe-result {
+    color: #65e5b5;
+    border: 1px solid #23c88c;
+    background: rgba(35,200,140,.09);
+}
+
+.auth-button:hover,
+.analyze-btn:hover,
+.primary-btn:hover,
+.logout-btn:hover {
+    opacity: .85;
+    transform: translateY(-2px);
+    transition: .2s ease;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+footer p {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+@media(max-width:750px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid,
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .user-name {
+        display: none;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <nav>
-        <div class="logo">SmartMail <span>AI</span></div>
-        <div class="nav-text">Machine Learning Spam Detector</div>
+{% if page == "login" %}
+
+<div class="auth-page">
+<div class="auth-card">
+    <div class="auth-icon">🛡️</div>
+    <h1>Welcome Back</h1>
+    <p>Login to your SmartMail AI account.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+        <label>Email Address</label>
+        <input type="email" name="email" required placeholder="Enter email">
+
+        <label>Password</label>
+        <input type="password" name="password" required placeholder="Enter password">
+
+        <div class="forgot-link">
+            <a href="{{ url_for('forgot_password') }}">Forgot Password?</a>
+        </div>
+
+        <button class="auth-button" type="submit">Login →</button>
+    </form>
+
+    <p class="auth-footer">
+        Don't have an account?
+        <a href="{{ url_for('signup') }}">Create Account</a>
+    </p>
+</div>
+</div>
+
+{% elif page == "signup" %}
+
+<div class="auth-page">
+<div class="auth-card">
+    <div class="auth-icon">🔐</div>
+    <h1>Create Account</h1>
+    <p>Join SmartMail AI today.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('signup') }}">
+        <label>Full Name</label>
+        <input type="text" name="name" required placeholder="Enter your name">
+
+        <label>Email Address</label>
+        <input type="email" name="email" required placeholder="Enter email">
+
+        <label>Password</label>
+        <input type="password" name="password" minlength="8" required placeholder="At least 8 characters">
+
+        <button class="auth-button" type="submit">Create Account →</button>
+    </form>
+
+    <p class="auth-footer">
+        Already registered?
+        <a href="{{ url_for('login') }}">Login</a>
+    </p>
+</div>
+</div>
+
+{% elif page == "forgot_password" %}
+
+<div class="auth-page">
+<div class="auth-card">
+    <div class="auth-icon">🔑</div>
+    <h1>Forgot Password?</h1>
+    <p>Enter your registered email address.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('forgot_password') }}">
+        <label>Email Address</label>
+        <input type="email" name="email" required placeholder="Enter registered email">
+
+        <button class="auth-button" type="submit">Send Reset Link</button>
+    </form>
+
+    <p class="auth-footer">
+        Remember your password?
+        <a href="{{ url_for('login') }}">Back to Login</a>
+    </p>
+</div>
+</div>
+
+{% elif page == "reset_password" %}
+
+<div class="auth-page">
+<div class="auth-card">
+    <div class="auth-icon">🛡️</div>
+    <h1>Reset Password</h1>
+    <p>Create a new password.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('reset_password', token=token) }}">
+        <label>New Password</label>
+        <input type="password" name="password" minlength="8" required>
+
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" minlength="8" required>
+
+        <button class="auth-button" type="submit">Update Password</button>
+    </form>
+</div>
+</div>
+
+{% elif page == "dashboard" %}
+
+<header class="navbar">
+    <div class="logo">🛡 SmartMail <span>AI</span></div>
+
+    <nav class="nav-links">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#analyzer">Spam Analyzer</a>
+        <a href="#features">Features</a>
     </nav>
 
-    <main>
-        <section class="hero">
-            <h1>Intelligent Email Protection</h1>
-            <p>Analyze a message using Machine Learning and identify potential spam.</p>
-        </section>
+    <div class="user-area">
+        <span class="user-name">
+            Welcome, {{ session.get('user_name', 'User') }}
+        </span>
 
-        <section class="card">
-            <h2>Check Your Message</h2>
-            <p class="subtitle">Enter an email or SMS message below.</p>
+        <form method="POST" action="{{ url_for('logout') }}">
+            <button class="logout-btn" type="submit">Logout</button>
+        </form>
+    </div>
+</header>
 
-            <form method="POST">
-                <textarea
-                    name="message"
-                    placeholder="Paste your message here..."
-                    required>{{ message or '' }}</textarea>
+<section class="hero" id="dashboard">
+    <div>
+        <div class="status-label">● AI PROTECTION ACTIVE</div>
 
-                <button type="submit">Analyze Message</button>
-            </form>
+        <h1>
+            Intelligent Email
+            <span>Protection</span>
+        </h1>
 
-            {% if prediction == "spam" %}
-            <div class="result spam">
-                <h2>⚠ Spam Detected</h2>
-                <p>This message has been classified as spam.</p>
-            </div>
+        <p>
+            Analyze suspicious messages using Machine Learning.
+            Detect spam and protect your digital communication
+            with SmartMail AI.
+        </p>
 
-            {% elif prediction == "ham" %}
-            <div class="result ham">
-                <h2>✓ Not Spam (Ham)</h2>
-                <p>This message has been classified as legitimate.</p>
-            </div>
+        <a href="#analyzer" class="primary-btn">Start Analysis →</a>
+    </div>
 
-            {% elif prediction == "EMPTY" %}
-            <div class="result spam">
-                <h2>Please enter a message.</h2>
-            </div>
-            {% endif %}
+    <div class="hero-visual">
+        <div class="shield">🛡️</div>
+    </div>
+</section>
 
+<section class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">📩</div>
+        <h3>AI Detection</h3>
+        <p>Machine Learning powered analysis.</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <h3>Fast Analysis</h3>
+        <p>Instant message classification.</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🔒</div>
+        <h3>Smart Protection</h3>
+        <p>Identify suspicious messages.</p>
+    </div>
+</section>
+
+<section class="section" id="analyzer">
+    <div class="section-heading">
+        <h2>Check Your Message</h2>
+        <p>Enter an email or SMS message below.</p>
+    </div>
+
+    <div class="analyzer-card">
+        <form method="POST" action="{{ url_for('home') }}">
+            <label for="message">Message Content</label>
+
+            <textarea
+                id="message"
+                name="message"
+                placeholder="Paste your message here..."
+                required>{{ message or '' }}</textarea>
+
+            <button class="analyze-btn" type="submit">
+                ⚡ Analyze Message
+            </button>
+        </form>
+
+        {% if prediction == "spam" %}
+        <div class="result-card spam-result">
+            <h2>⚠️ Spam Detected</h2>
+            <p>This message has been classified as spam.</p>
             {% if confidence is not none %}
-            <p class="confidence">Model confidence: {{ confidence }}%</p>
+                <p>Model Confidence: {{ confidence }}%</p>
             {% endif %}
-        </section>
+        </div>
 
-        <section class="features">
-            <div class="feature">
-                <h3>Machine Learning</h3>
-                <p>Text classification using TF-IDF and Logistic Regression / Naive Bayes.</p>
-            </div>
+        {% elif prediction == "ham" %}
+        <div class="result-card safe-result">
+            <h2>✓ Legitimate Message</h2>
+            <p>This message has been classified as ham.</p>
+            {% if confidence is not none %}
+                <p>Model Confidence: {{ confidence }}%</p>
+            {% endif %}
+        </div>
 
-            <div class="feature">
-                <h3>Fast Analysis</h3>
-                <p>Get an instant prediction for your message.</p>
-            </div>
+        {% elif prediction == "EMPTY" %}
+        <div class="result-card spam-result">
+            <h2>Empty Message</h2>
+        </div>
+        {% endif %}
+    </div>
+</section>
 
-            <div class="feature">
-                <h3>Smart Protection</h3>
-                <p>Identify suspicious messages and potential spam.</p>
-            </div>
-        </section>
-    </main>
+<section class="section" id="features">
+    <div class="section-heading">
+        <h2>Powerful AI Features</h2>
+        <p>Intelligent protection using Machine Learning.</p>
+    </div>
 
-    <footer>
-        SmartMail AI | ML Mini Project with DevOps Integration
-    </footer>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>Machine Learning</h3>
+            <p>Text classification using TF-IDF and trained models.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Real-Time Analysis</h3>
+            <p>Get message predictions immediately.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Spam Protection</h3>
+            <p>Identify unwanted and suspicious messages.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="logo">🛡 SmartMail <span>AI</span></div>
+    <p>Intelligent Email Protection | Machine Learning Project</p>
+    <p>© 2026 SmartMail AI</p>
+</footer>
+
+{% endif %}
 
 </body>
 </html>
