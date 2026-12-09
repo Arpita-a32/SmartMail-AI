@@ -1,75 +1,227 @@
-SMS Spam Collection v.1
--------------------------
+# SmartMail AI – Intelligent Text Spam Detection System
 
-1. DESCRIPTION
---------------
+## 1. Project Overview
 
-The SMS Spam Collection v.1 (hereafter the corpus) is a set of SMS tagged messages that have been collected for SMS Spam research. It contains one set of SMS messages in English of 5,574 messages, tagged acording being ham (legitimate) or spam. 
+SmartMail AI is a Machine Learning-based text spam detection system that identifies whether an SMS or text message is Spam or Ham (Not Spam).
 
-1.1. Compilation
-----------------
+The system uses Natural Language Processing (NLP), TF-IDF vectorization, and Machine Learning algorithms to classify messages.
 
-This corpus has been collected from free or free for research sources at the Web:
+It provides a Flask-based web dashboard where users can enter a message and receive an instant prediction.
 
-- A collection of between 425 SMS spam messages extracted manually from the Grumbletext Web site. This is a UK forum in which cell phone users make public claims about SMS spam messages, most of them without reporting the very spam message received. The identification of the text of spam messages in the claims is a very hard and time-consuming task, and it involved carefully scanning hundreds of web pages. The Grumbletext Web site is: http://www.grumbletext.co.uk/
-- A list of 450 SMS ham messages collected from Caroline Tag's PhD Theses available at http://etheses.bham.ac.uk/253/1/Tagg09PhD.pdf
-- A subset of 3,375 SMS ham messages of the NUS SMS Corpus (NSC), which is a corpus of about 10,000 legitimate messages collected for research at the Department of Computer Science at the National University of Singapore. The messages largely originate from Singaporeans and mostly from students attending the University. These messages were collected from volunteers who were made aware that their contributions were going to be made publicly available. The NUS SMS Corpus is avalaible at: http://www.comp.nus.edu.sg/~rpnlpir/downloads/corpora/smsCorpus/
-- The amount of 1,002 SMS ham messages and 322 spam messages extracted from the SMS Spam Corpus v.0.1 Big created by Jos� Mar�a G�mez Hidalgo and public available at: http://www.esp.uem.es/jmgomez/smsspamcorpus/
+## 2. Project Objectives
 
+- Detect spam and legitimate text messages.
+- Apply Machine Learning for text classification.
+- Provide a simple and interactive web interface.
+- Automate software testing using Pytest.
+- Containerize the application using Docker.
+- Implement CI/CD automation using GitHub Actions.
 
-1.2. Statistics
----------------
+## 3. Features
 
-There is one collection:
+- Spam and Ham message detection.
+- TF-IDF text feature extraction.
+- Logistic Regression and Naive Bayes model comparison.
+- Flask web dashboard.
+- Prediction probability display.
+- Automated testing using Pytest.
+- Docker containerization.
+- GitHub Actions CI/CD pipeline.
 
-- The SMS Spam Collection v.1 (text file: smsspamcollection) has a total of 4,827 SMS legitimate messages (86.6%) and a total of 747 (13.4%) spam messages.
+## 4. Technologies Used
 
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| Flask | Web application |
+| Pandas | Dataset processing |
+| Scikit-learn | Machine Learning |
+| TF-IDF | Text feature extraction |
+| Logistic Regression | Classification |
+| Naive Bayes | Classification |
+| HTML and CSS | Frontend design |
+| Pytest | Automated testing |
+| Git and GitHub | Version control |
+| Docker | Containerization |
+| GitHub Actions | CI/CD automation |
 
-1.3. Format
------------
+## 5. Dataset Information
 
-The files contain one message per line. Each line is composed by two columns: one with label (ham or spam) and other with the raw text. Here are some examples:
+**Dataset:** SMS Spam Collection v.1
 
-ham   What you doing?how are you?
-ham   Ok lar... Joking wif u oni...
-ham   dun say so early hor... U c already then say...
-ham   MY NO. IN LUTON 0125698789 RING ME IF UR AROUND! H*
-ham   Siva is in hostel aha:-.
-ham   Cos i was out shopping wif darren jus now n i called him 2 ask wat present he wan lor. Then he started guessing who i was wif n he finally guessed darren lor.
-spam   FreeMsg: Txt: CALL to No: 86888 & claim your reward of 3 hours talk time to use from your phone now! ubscribe6GBP/ mnth inc 3hrs 16 stop?txtStop
-spam   Sunshine Quiz! Win a super Sony DVD recorder if you canname the capital of Australia? Text MQUIZ to 82277. B
-spam   URGENT! Your Mobile No 07808726822 was awarded a L2,000 Bonus Caller Prize on 02/09/03! This is our 2nd attempt to contact YOU! Call 0871-872-9758 BOX95QU
+The dataset contains 5,574 English SMS messages.
 
-Note: messages are not chronologically sorted.
+- Total messages: 5,574
+- Ham messages: 4,827 (86.6%)
+- Spam messages: 747 (13.4%)
+- Categories: Ham and Spam
+- Format: Tab-separated text file
 
+### Dataset Source
 
-2. USAGE
---------
+UCI Machine Learning Repository – SMS Spam Collection.
 
-We offer a comprehensive study of this corpus in the following paper that is under review. This work presents a number of statistics, studies and baseline results for several machine learning methods.
+https://archive.ics.uci.edu/dataset/228/sms+spam+collection
 
-[1] Almeida, T.A., G�mez Hidalgo, J.M., Yamakami, A. Contributions to the study of SMS Spam Filtering: New Collection and Results. Proceedings of the 2011 ACM Symposium on Document Engineering (ACM DOCENG'11), Mountain View, CA, USA, 2011. (Under review)
+### Dataset Reference
 
+Almeida, T. A., Gómez Hidalgo, J. M., and Yamakami, A. (2011). Contributions to the Study of SMS Spam Filtering: New Collection and Results. ACM Symposium on Document Engineering.
 
-3. ABOUT
---------
+## 6. Machine Learning Methodology
 
-The corpus has been collected by Tiago Agostinho de Almeida (http://www.dt.fee.unicamp.br/~tiago) and Jos� Mar�a G�mez Hidalgo (http://www.esp.uem.es/jmgomez).
+1. Load the SMS Spam Collection dataset.
+2. Clean and prepare the text data.
+3. Separate messages and their labels.
+4. Split the dataset into training and testing sets.
+5. Convert text into numerical features using TF-IDF.
+6. Train Logistic Regression and Naive Bayes classifiers.
+7. Compare model performance using accuracy and Spam F1-score.
+8. Save the best-performing model.
+9. Use the trained model for message prediction.
 
-We would like to thank Dr. Min-Yen Kan (http://www.comp.nus.edu.sg/~kanmy/) and his team for making the NUS SMS Corpus available. See: http://www.comp.nus.edu.sg/~rpnlpir/downloads/corpora/smsCorpus/. He is currently collecting a bigger SMS corpus at: http://wing.comp.nus.edu.sg:8080/SMSCorpus/
+## 7. Project Structure
 
-4. LICENSE/DISCLAIMER
----------------------
+```text
+SmartMail-AI/
+│
+├── data/
+│   ├── SMSSpamCollection
+│   └── readme
+│
+├── models/
+│   └── spam_model.pkl
+│
+├── static/
+│   └── style.css
+│
+├── templates/
+│   └── index.html
+│
+├── tests/
+│   └── test_app.py
+│
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yml
+│
+├── app.py
+├── train_model.py
+├── requirements.txt
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
+└── README.md
+```
 
-We would appreciate if:
+## 8. Installation and Execution
 
-- In case you find this corpus useful, please make a reference to previous paper and the web page: http://www.dt.fee.unicamp.br/~tiago/smsspamcollection/ in your papers, research, etc.
-- Send us a message to tiago@dt.fee.unicamp.br in case you make use of the corpus.
+### Step 1: Clone the repository
 
-The SMS Spam Collection v.1 is provided for free and with no limitations excepting:
+```bash
+git clone https://github.com/Arpita-a32/SmartMail-AI.git
+cd SmartMail-AI
+```
 
-1. Tiago Agostinho de Almeida and Jos� Mar�a G�mez Hidalgo hold the copyrigth (c) for the SMS Spam Collection v.1.
+### Step 2: Install dependencies
 
-2. No Warranty/Use At Your Risk. THE CORPUS IS MADE AT NO CHARGE. ACCORDINGLY, THE CORPUS IS PROVIDED `AS IS,' WITHOUT WARRANTY OF ANY KIND, INCLUDING WITHOUT LIMITATION THE WARRANTIES THAT THEY ARE MERCHANTABLE, FIT FOR A PARTICULAR PURPOSE OR NON-INFRINGING. YOU ARE SOLELY RESPONSIBLE FOR YOUR USE, DISTRIBUTION, MODIFICATION, REPRODUCTION AND PUBLICATION OF THE CORPUS AND ANY DERIVATIVE WORKS THEREOF BY YOU AND ANY OF YOUR SUBLICENSEES (COLLECTIVELY, `YOUR CORPUS USE'). THE ENTIRE RISK AS TO YOUR CORPUS USE IS BORNE BY YOU. YOU AGREE TO INDEMNIFY AND HOLD THE COPYRIGHT HOLDERS, AND THEIR AFFILIATES HARMLESS FROM ANY CLAIMS ARISING FROM OR RELATING TO YOUR CORPUS USE.
+```bash
+pip install -r requirements.txt
+```
 
-3. Limitation of Liability. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR THEIR AFFILIATES, OR THE CORPUS CONTRIBUTING EDITORS, BE LIABLE FOR ANY INDIRECT, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES, INCLUDING, WITHOUT LIMITATION, DAMAGES FOR LOSS OF GOODWILL OR ANY AND ALL OTHER COMMERCIAL DAMAGES OR LOSSES, EVEN IF ADVISED OF THE POSSIBILITY THEREOF, AND REGARDLESS OF WHETHER ANY CLAIM IS BASED UPON ANY CONTRACT, TORT OR OTHER LEGAL OR EQUITABLE THEORY, RELATING OR ARISING FROM THE CORPUS, YOUR CORPUS USE OR THIS LICENSE AGREEMENT.
+### Step 3: Train the Machine Learning model
+
+```bash
+python train_model.py
+```
+
+### Step 4: Run the Flask application
+
+```bash
+python app.py
+```
+
+Open your browser:
+
+http://127.0.0.1:5000
+
+## 9. Automated Testing
+
+The project uses Pytest to verify application functionality.
+
+Run:
+
+```bash
+python -m pytest -v
+```
+
+The tests check:
+- Homepage loading.
+- Spam message prediction request.
+- Normal message prediction request.
+
+## 10. Docker Implementation
+
+Build the Docker image:
+
+```bash
+docker build -t smartmail-ai .
+```
+
+Run the container:
+
+```bash
+docker run -d -p 5000:5000 --name smartmail-container smartmail-ai
+```
+
+Open:
+
+http://localhost:5000
+
+Check running containers:
+
+```bash
+docker ps
+```
+
+## 11. CI/CD Pipeline Using GitHub Actions
+
+The project uses GitHub Actions to automate testing and Docker image building.
+
+Pipeline steps:
+
+1. Checkout source code.
+2. Set up Python 3.12.
+3. Install required dependencies.
+4. Run automated Pytest cases.
+5. Build the Docker image.
+
+The workflow is configured in:
+
+`.github/workflows/ci-cd.yml`
+
+It runs automatically when code is pushed to the main branch or a pull request is opened.
+
+## 12. Expected Application Output
+
+The user enters a message into the web dashboard.
+
+The Machine Learning model analyzes the message and displays one of two results:
+
+- Spam Detected
+- Ham Detected (Not Spam)
+
+The dashboard also displays the model's estimated prediction probability.
+
+## 13. Conclusion
+
+SmartMail AI demonstrates the application of Machine Learning and Natural Language Processing for SMS spam detection.
+
+By integrating Flask, Pytest, Docker, GitHub, and GitHub Actions, the project demonstrates the complete development, testing, and containerization workflow of a Machine Learning application.
+
+## 14. Author
+
+**Arpita Chaugule**
+
+Project: SmartMail AI
+
+Domain: Machine Learning and DevOps
