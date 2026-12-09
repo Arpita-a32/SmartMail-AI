@@ -15,9 +15,10 @@ jobs:
 
     steps:
       - name: Checkout Repository
-uses: actions/setup-python@v6
+        uses: actions/checkout@v5
+
       - name: Setup Python
-        uses: actionon@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
