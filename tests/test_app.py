@@ -6,7 +6,7 @@ from werkzeug.security import generate_password_hash
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
-    # Use a separate temporary database for testing
+    # Create a separate database for testing
     test_db = tmp_path / "test_smartmail.db"
     monkeypatch.setattr(smartmail, "DATABASE", str(test_db))
 
@@ -17,9 +17,9 @@ def client(tmp_path, monkeypatch):
         SECRET_KEY="test-secret-key"
     )
 
-    with smartmail.app.test_client() as test_client:
+    with smartmail.app.test_client() as client:
 
-        # Create a test user
+        # Create test user
         with smartmail.get_db_connection() as connection:
             connection.execute(
                 """
@@ -33,8 +33,8 @@ def client(tmp_path, monkeypatch):
                 )
             )
 
-        # Login before testing protected dashboard routes
-        response = test_client.post(
+        # Login before dashboard testing
+        response = client.post(
             "/login",
             data={
                 "email": "test@example.com",
@@ -44,7 +44,7 @@ def client(tmp_path, monkeypatch):
 
         assert response.status_code == 302
 
-        yield test_client
+        yield client
 
 
 def test_home_page(client):
@@ -56,10 +56,9 @@ def test_spam_message(client):
     response = client.post(
         "/",
         data={
-            "message": "Congratulations! You have won a free prize. Claim now!"
+            "message": "Congratulations! You won a free prize. Claim now!"
         }
     )
-
     assert response.status_code == 200
 
 
@@ -67,10 +66,9 @@ def test_normal_message(client):
     response = client.post(
         "/",
         data={
-            "message": "Hi, are we meeting tomorrow for our college project?"
+            "message": "Hello, please send me the assignment notes."
         }
     )
-
     assert response.status_code == 200
 
 
